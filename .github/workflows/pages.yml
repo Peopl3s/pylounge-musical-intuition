@@ -1,0 +1,23 @@
+name: Публикация на GitHub Pages
+
+# Каждый пуш в main выкладываем в ветку gh-pages, из которой сайт раздаёт GitHub Pages.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-publish
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Выложить в gh-pages
+        run: git push --force origin HEAD:gh-pages
